@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Real Estate Platform</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      min-height: 100vh;
+      margin: 0;
+    }
+
+
+    @media (max-width: 824px) {
+      body, .overlay {
+        min-height: auto;
+    height: auto; /* محدودیت 100vh برداشته شد */
+    overflow-y: auto; /* اسکرول فعال شد */
+      }
+
+      .overlay {
+        /* width: full !important; */
+        /* right: 50vw; */
+        transform: scale(1);
+        transform-origin: top center;
+      }
+
+      .main-layout {
+        flex-direction: column !important;
+        gap: 4 !important;
+      }
+
+      .right-column {
+        width: 100% !important;
+        margin-left: 5% !important;
+        margin-top: 2rem; /* فاصله از بالا */
+      }
+
+      .background-split {
+        flex-direction: column !important;
+    height: auto !important; /* ارتفاع بخش‌ها بر اساس محتوا */
+      }
+
+      .left-bg, .right-bg {
+        width: 100% !important;
+        height: 50% !important;
+      }
+      .search-bar input {
+        font-size: 0.875rem;
+        padding: 0.5rem 1rem;
+      }
+      .search-bar button {
+        font-size: 1.5rem;
+      }
+      .info-text p {
+        font-size: 0.875rem;
+      }
+      .action-buttons button {
+        font-size: 1rem;
+        padding: 0.75rem 1.5rem;
+      }
+      footer {
+    color: black !important;
+  }
+    }
+  </style>
+</head>
+<body class="min-h-screen relative font-sans bg-gray-900">
+
+  <!-- Background split -->
+  <div class="absolute inset-0 flex background-split flex-col md:flex-row">
+    <!-- Upper half: left image -->
+    <div class="left-bg w-full md:w-1/2 relative h-64 md:h-auto">
+      <div
+        class="absolute inset-0 bg-center bg-cover"
+        style="background-image: url('https://images.unsplash.com/photo-1607270134634-75fb2ac1afd4?fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&ixlib=rb-4.1.0&q=60&w=3000');"
+      ></div>
+      <div class="absolute inset-0 bg-gradient-to-b from-black/80 to-gray-800/60"></div>
+    </div>
+
+    <!-- Lower half: right image -->
+    <div
+      class="right-bg w-full md:w-1/2 bg-center bg-cover h-64 md:h-auto"
+      style="background-image: url('https://images.unsplash.com/photo-1507089947368-19c1da9775ae?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80');"
+    ></div>
+  </div>
+
+  <!-- Overlay content -->
+  <div class="overlay relative z-10 flex flex-col min-h-screen w-full">
+
+    <!-- Header -->
+    <header class="flex items-center justify-between px-6 md:px-12 py-4 md:py-8">
+      <button class="bg-[#A89E91] text-black px-4 py-2 rounded-lg shadow-lg font-semibold transition transform hover:scale-105 hover:shadow-xl hover:bg-[#D1C7B2]">☰</button>
+      <button class="bg-[#A89E91] text-black px-6 py-3 rounded-lg font-semibold shadow-lg transition transform hover:scale-105 hover:shadow-xl hover:bg-[#D1C7B2]">Sign In</button>
+    </header>
+
+    <!-- Main content -->
+    <main class="main-layout relative flex flex-row flex-grow px-6 md:px-12 py-8 gap-8 md:gap-12">
+
+      <!-- Left column: search + text -->
+      <div class="w-full md:w-1/2 flex flex-col items-start mb-8 md:mb-0">
+        <!-- Search bar -->
+        <div class="search-bar w-full max-w-[400px] mb-6 md:mb-8 rounded-full shadow-xl flex items-center px-4 py-3"
+             style="background: linear-gradient(to right, #ffffff, #f2f2f2);">
+          <input
+            type="search"
+            placeholder="Search city, area, or address..."
+            class="flex-grow bg-transparent outline-none text-lg font-medium"
+          />
+          <button aria-label="search" class="text-gray-600 hover:text-yellow-600 text-2xl ml-3 transition transform hover:scale-110">🔍</button>
+        </div>
+
+        <!-- Info text -->
+        <ul class="info-text text-white list-disc list-inside space-y-2 md:space-y-3">
+          <li class="text-base md:text-lg lg:text-xl">Over 1,000 homes listed on this site</li>
+          <li class="text-base md:text-lg lg:text-xl">About 100 deals happen daily</li>
+          <li class="text-base md:text-lg lg:text-xl">Trusted by thousands of buyers and renters</li>
+          <li class="text-base md:text-lg lg:text-xl">Find your dream home easily</li>
+          <li class="text-base md:text-lg lg:text-xl">Secure and fast transactions guaranteed</li>
+        </ul>
+      </div>
+
+      <!-- Right column: gallery + buttons -->
+      <div class="right-column flex flex-col items-center" style="width: 45%; margin-left: 5%;">
+<!-- Gallery of houses -->
+<div class="gallery relative flex justify-center items-center mb-6 w-full" style="height: 350px;">
+  <!-- Center large image -->
+  <div class="gallery-center relative z-10 w-1/2 aspect-[4/3] rounded-xl overflow-hidden shadow-2xl">
+    <img src="https://images.unsplash.com/photo-1615874959474-d609969a20ed?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" 
+         class="w-full h-full object-cover"/>
+  </div>
+
+  <!-- Left image (slightly under center) -->
+  <div class="gallery-left absolute left-[5%] z-0 w-[37.5%] aspect-[4/3] rounded-xl overflow-hidden shadow-lg filter blur-[1px]">
+    <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" 
+         class="w-full h-full object-cover"/>
+  </div>
+
+  <!-- Right image (slightly under center) -->
+  <div class="gallery-right absolute right-[5%] z-0 w-[37.5%] aspect-[4/3] rounded-xl overflow-hidden shadow-lg filter blur-[1px]">
+    <img src="https://www.flavinarchitects.com/wp-content/uploads/2021/08/annisquam-river-house-exterior-dusk-17-835x483.jpg" 
+         class="w-full h-full object-cover"/>
+  </div>
+</div>
+
+
+        <!-- Action buttons Rent / Buy -->
+        <div class="action-buttons flex gap-6 md:gap-12 flex-wrap md:flex-nowrap  justify-center flex-1">
+          <button class="bg-gray-800 text-white rounded-3xl text-xl md:text-2xl font-bold shadow-xl
+            flex items-center justify-center gap-3 transition transform hover:scale-105 hover:shadow-2xl hover:bg-[#D1C7B2] hover:text-black
+            w-full sm:w-auto px-10 md:px-16 py-3 md:py-4 ">
+            🏠 Rent
+          </button>
+          <button class="bg-gray-800 text-white rounded-3xl text-xl md:text-2xl font-bold shadow-xl
+          flex items-center justify-center gap-3 transition transform hover:scale-105 hover:shadow-2xl hover:bg-[#D1C7B2] hover:text-black
+          w-full sm:w-auto px-10 md:px-16 py-3 md:py-4 ">
+            🏡 Buy
+          </button>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="text-center text-gray-300 p-6 text-sm">
+      © 2025 Real Estate Platform
+    </footer>
+  </div>
+
+</body>
+</html>
